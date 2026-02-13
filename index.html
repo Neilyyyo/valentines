@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --dark-pink: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-pink);
+            color: var(--dark-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* Adventure Styles */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        button {
+            background-color: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: var(--dark-pink);
+        }
+
+        input {
+            padding: 10px;
+            border: 2px solid var(--pink);
+            border-radius: 10px;
+            outline: none;
+            width: 80%;
+            margin-top: 10px;
+        }
+
+        /* The Reveal Styles */
+        #main-page {
+            display: none;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            border: 5px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .message {
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-top: 20px;
+            white-space: pre-line;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step-1" class="card">
+            <h1>💌 A Special Delivery...</h1>
+            <p>I have a surprise for you, but you have to prove it's really you first!</p>
+            <button onclick="nextStep(1, 2)">I'm Ready!</button>
+        </div>
+
+        <div id="step-2" class="card hidden">
+            <h1>🕵️ Challenge #1</h1>
+            <p>What is the date of our anniversary? (Format: Month DD)</p>
+            <input type="text" id="answer1" placeholder="e.g. January 01">
+            <button onclick="checkRiddle()">Unlock Secret</button>
+            <p id="error" style="color: red; font-size: 0.8rem; display: none;">Oops! Try again, love.</p>
+        </div>
+
+        <div id="main-page" class="card">
+            <h1>Happy Valentine's Day! ❤️</h1>
+            
+            <div class="gallery">
+                <img src="val/photo1.jpg" alt="Us">
+                <img src="val/photo2.jpg" alt="Happy Memory">
+                <img src="val/photo3.jpg    " alt="Us again">
+            </div>
+
+            <div class="message">
+                "To my favorite person,
+
+                This is just a small way to show how much I appreciate you. 
+                Thank you for being my adventure partner. 
+                
+                I love you!"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(current, next) {
+            document.getElementById(`step-${current}`).classList.add('hidden');
+            document.getElementById(`step-${next}`).classList.remove('hidden');
+        }
+
+        function checkRiddle() {
+            const answer = document.getElementById('answer1').value.toLowerCase();
+            
+            // Set your secret answer here
+            const secretAnswer = "november 16"; // CHANGE THIS
+
+            if (answer.includes(secretAnswer)) {
+                document.getElementById('step-2').classList.add('hidden');
+                document.getElementById('main-page').style.display = 'block';
+                startHearts();
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        // Bonus: Floating Hearts effect
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '0';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.opacity = Math.random();
+                heart.style.transition = 'transform 3s linear, opacity 3s';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.style.transform = `translateY(-100vh) rotate(${Math.random() * 360}deg)`;
+                    heart.style.opacity = '0';
+                }, 100);
+
+                setTimeout(() => heart.remove(), 3000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
